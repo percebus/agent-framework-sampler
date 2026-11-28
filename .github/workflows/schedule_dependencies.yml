@@ -11,7 +11,8 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
 
 jobs:
   npm_update:
@@ -34,9 +35,6 @@ jobs:
           #   ref_name: automation/npm_update/mcp-server_rest-app_posts
 
     name: npm @ ${{ matrix.name }}
-    permissions:
-      contents: write
-      pull-requests: write
 
     uses: percebus/github-actions-npm/.github/workflows/update.yml@main
     with:
@@ -57,10 +55,6 @@ jobs:
             ref_name: automation/uv-bump/agent-framework-sampler-py
 
     name: uvx @ ${{ matrix.name }}
-    permissions:
-      contents: write
-      pull-requests: write
-
     uses: percebus/github-actions-uv/.github/workflows/bump.yml@main
     with:
       working-directory: ${{ matrix.working-directory }}
