@@ -37,6 +37,7 @@ jobs:
     name: npm @ ${{ matrix.name }}
 
     uses: percebus/github-actions-npm/.github/workflows/update.yml@main
+    if: false # FIXME redundant `package-lock` makes it hard
     secrets:
       token: ${{ secrets.GITHUB_TOKEN }}
     with:
