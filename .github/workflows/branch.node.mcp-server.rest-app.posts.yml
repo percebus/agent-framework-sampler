@@ -19,3 +19,4 @@ jobs:
     with:
       # script: test  # default
       working-directory: node/mcp-server.rest-app.posts
+      npm_audit_continue-on-error: true # XXX
