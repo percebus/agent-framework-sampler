@@ -37,6 +37,8 @@ jobs:
     name: npm @ ${{ matrix.name }}
 
     uses: percebus/github-actions-npm/.github/workflows/update.yml@main
+    secrets:
+      token: ${{ secrets.GITHUB_TOKEN }}
     with:
       working-directory: ${{ matrix.working-directory }}
       ref_name: ${{ matrix.ref_name }}
@@ -56,6 +58,8 @@ jobs:
 
     name: uvx @ ${{ matrix.name }}
     uses: percebus/github-actions-uv/.github/workflows/bump.yml@main
+    secrets:
+      token: ${{ secrets.GITHUB_TOKEN }}
     with:
       working-directory: ${{ matrix.working-directory }}
       ref_name: ${{ matrix.ref_name }}
