@@ -22,7 +22,7 @@ jobs:
           - name: root
             working-directory: .
             ref_name: automation/npm_update/root
-          
+
           # TODO: root package would need to also be updated somehow...
           # - name: rest-app
           #   working-directory: node/rest-app
@@ -43,7 +43,6 @@ jobs:
       working-directory: ${{ matrix.working-directory }}
       ref_name: ${{ matrix.ref_name }}
 
-
   uv-bump_semantic-kernel:
     strategy:
       fail-fast: false
@@ -56,12 +55,12 @@ jobs:
           - name: agent-framework-*-py
             working-directory: python/agent-framework-sampler-py
             ref_name: automation/uv-bump/agent-framework-sampler-py
-          
+
     name: uvx @ ${{ matrix.name }}
     permissions:
       contents: write
       pull-requests: write
-      
+
     uses: percebus/github-actions-uv/.github/workflows/bump.yml@main
     with:
       working-directory: ${{ matrix.working-directory }}
