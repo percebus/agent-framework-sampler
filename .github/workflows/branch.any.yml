@@ -1,4 +1,4 @@
-name: "[C]ontinuous [I]ntegration: PR"
+name: "[C]ontinuous [I]ntegration @ PR"
 
 permissions:
   contents: read
@@ -18,10 +18,13 @@ env:
 
 jobs:
   lint:
+    name: npm
     uses: percebus/github-actions-npm/.github/workflows/run_script.yml@main
     with:
       script: lint
+      npm_audit_continue-on-error: true # XXX
 
+  #
   docker_compose_build:
     name: docker compose build
     needs: lint

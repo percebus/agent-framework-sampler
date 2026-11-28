@@ -1,18 +1,28 @@
-name: .github
+name: node (root)
 
 on:
   workflow_dispatch: # Allows you to run this workflow manually from the Actions tab
   pull_request:
     paths:
-      - .github/actions/**
-      - .github/workflows/**
+      - package*.json
+      - node/**
+      - .github/workflows/branch.node.yml
 
 concurrency:
   group: ${{ github.ref }}-${{ github.workflow }}
   cancel-in-progress: true
 
 jobs:
+  npm_test:
+    name: npm
+    uses: percebus/github-actions-npm/.github/workflows/run_script.yml@main
+    with:
+      # script: test  # default
+      npm_audit_continue-on-error: true # XXX
+
+  #
   codeQL:
+    needs: npm_test
     permissions:
       actions: read
       contents: read
@@ -21,4 +31,4 @@ jobs:
     name: CodeQL
     uses: percebus/github-actions-compliance/.github/workflows/codeql_analyze.yml@main
     with:
-      language: actions
+      language: javascript

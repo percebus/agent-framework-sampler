@@ -3,6 +3,10 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/branch.any.yml':
+        - 'percebus/github-actions-common@main'
+        - 'percebus/github-actions-node@main'
+        - 'percebus/github-actions-npm@main'
     '.github/workflows/branch.dotnet.AgentFrameworkSampler.yml': []
     '.github/workflows/branch.dotnet.SemanticKernelSampler.yml': []
     '.github/workflows/branch.github.yml': []
@@ -10,7 +14,7 @@ workflows:
     '.github/workflows/branch.node.mcp-server.examples.quick-start.yml': []
     '.github/workflows/branch.node.mcp-server.rest-app.posts.yml': []
     '.github/workflows/branch.node.rest-app.yml': []
-    '.github/workflows/branch.node.yml': []
+    '.github/workflows/branch.node.root.yml': []
     '.github/workflows/branch.python.agent-framework-sampler-py.yml':
         - 'percebus/github-actions-common@main'
         - 'percebus/github-actions-docker@main'
@@ -18,15 +22,12 @@ workflows:
         - 'percebus/github-actions-common@main'
         - 'percebus/github-actions-docker@main'
     '.github/workflows/branch.python.yml': []
-    '.github/workflows/branch.yml':
-        - 'percebus/github-actions-common@main'
-        - 'percebus/github-actions-node@main'
-        - 'percebus/github-actions-npm@main'
     '.github/workflows/main.yml':
         - 'percebus/github-actions-common@main'
         - 'percebus/github-actions-docker@main'
         - 'percebus/github-actions-node@main'
         - 'percebus/github-actions-npm@main'
+    '.github/workflows/schedule_dependencies.yml': []
     '.github/workflows/task_dotnet.yml':
         - 'actions/upload-artifact@v7.0.2'
         - 'go-task/setup-task@v2.2.0'
@@ -57,9 +58,9 @@ dependencies:
         commit: 'sha1-d1374f8ac74474200d16ef8ecee22c7ae7a51880'
         owner_id: 44036562
         repo_id: 196057608
-    'actions/setup-node@v3':
-        ref: 'v3'
-        commit: 'sha1-3235b876344d2a9aa001b8d1453c930bba69e610'
+    'actions/setup-node@v7':
+        ref: 'v7'
+        commit: 'sha1-949feb2413d6458794dcd2491c4babbbce0c15c1'
         owner_id: 44036562
         repo_id: 189476904
     'actions/upload-artifact@v7.0.2':
@@ -67,19 +68,19 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439':
+    'anchore/scan-action@v7.4.2':
         ref: 'v7.4.2'
         commit: 'sha1-27805bf3b4e84b4a5c980df22ed233c00390a439'
         owner_id: 16208487
         repo_id: 212692077
-    'astral-sh/setup-uv@v5':
-        ref: 'v5'
-        commit: 'sha1-d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86'
+    'astral-sh/setup-uv@v10.3.3':
+        ref: 'v10.3.3'
+        commit: 'sha1-68559e99cc807c1eb7e9238fd43a15bba460eec2'
         owner_id: 115962839
         repo_id: 846733598
-    'github/codeql-action@6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee':
-        ref: 'v4.39.0'
-        commit: 'sha1-6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee'
+    'github/codeql-action@v4.39.3':
+        ref: 'v4.39.3'
+        commit: 'sha1-33d7b85da1a04171e211befe2c739303b9a4c066'
         owner_id: 9919
         repo_id: 259445878
     'go-task/setup-task@v2.2.0':
@@ -89,19 +90,19 @@ dependencies:
         repo_id: 1054141549
     'percebus/github-actions-common@main':
         ref: 'main'
-        commit: 'sha1-0a4a51663e5d78ce6c6f9ed24f082c43ec987d16'
+        commit: 'sha1-f11aa2511fe564f0aab6d5b1d3138c71ede62786'
         owner_id: 5483088
         repo_id: 909365451
         uses:
             - 'actions/checkout@v7.0.1'
     'percebus/github-actions-compliance@main':
         ref: 'main'
-        commit: 'sha1-6fd5ddef41ff8a129815697b8c23da36942d3317'
+        commit: 'sha1-eca6376697f6409198cebb6b3f9a19a801caac54'
         owner_id: 5483088
         repo_id: 1047507357
         uses:
-            - 'anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439'
-            - 'github/codeql-action@6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee'
+            - 'anchore/scan-action@v7.4.2'
+            - 'github/codeql-action@v4.39.3'
     'percebus/github-actions-docker@main':
         ref: 'main'
         commit: 'sha1-220b48e25afba0293e477a789782c0c1a0dfc720'
@@ -118,20 +119,20 @@ dependencies:
             - 'actions/setup-dotnet@v3'
     'percebus/github-actions-node@main':
         ref: 'main'
-        commit: 'sha1-bea9f963ec584931c19433250c6273f47bbadffd'
+        commit: 'sha1-d0db80ec1c856ef6d7609c65f525bfc780f876d3'
         owner_id: 5483088
         repo_id: 909184502
         uses:
-            - 'actions/setup-node@v3'
+            - 'actions/setup-node@v7'
     'percebus/github-actions-npm@main':
         ref: 'main'
-        commit: 'sha1-123b8c9aab1fdb7012027328428f3bc66d175c2b'
+        commit: 'sha1-16a9b675e1067bfeb18803b6d9c22453b4b85d3e'
         owner_id: 5483088
         repo_id: 909389358
     'percebus/github-actions-uv@main':
         ref: 'main'
-        commit: 'sha1-a676da55be3b2cc97b76449c861273f243919ceb'
+        commit: 'sha1-267f5f72a8c17cfdecfe642aef146afe222eb084'
         owner_id: 5483088
         repo_id: 953126631
         uses:
-            - 'astral-sh/setup-uv@v5'
+            - 'astral-sh/setup-uv@v10.3.3'
