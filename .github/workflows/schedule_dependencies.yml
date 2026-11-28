@@ -11,40 +11,56 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
-  npm_update_root:
-    name: npm @ root
-    uses: percebus/github-actions-npm/.github/workflows/update.yml@main
-    with:
-      ref_name: automation/npm_update/root
+  npm_update:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: root
+            working-directory: /
+            ref_name: automation/npm_update/root
+          
+          - name: rest-app
+            working-directory: node/rest-app
+            ref_name: automation/npm_update/rest-app
 
-  npm_update_rest-app:
-    name: npm @ root
-    uses: percebus/github-actions-npm/.github/workflows/update.yml@main
-    with:
-      working-directory: node/rest-app
-      ref_name: automation/npm_update/rest-app
+          - name: mcp-server.rest-app.posts
+            working-directory: node/mcp-server.rest-app.posts
+            ref_name: automation/npm_update/mcp-server_rest-app_posts
 
-  npm_update_mcp-server_rest-app_posts:
-    name: npm @ root
+    name: npm @ ${{ matrix.name }}
+    permissions:
+      contents: write
+      pull-requests: write
+
     uses: percebus/github-actions-npm/.github/workflows/update.yml@main
     with:
-      working-directory: node/mcp-server.rest-app.posts
-      ref_name: automation/npm_update/mcp-server_rest-app_posts
+      working-directory: ${{ matrix.working-directory }}
+      ref_name: ${{ matrix.ref_name }}
+
 
   uv-bump_semantic-kernel:
-    name: uv@ semantic-kernel-*-py
-    uses: percebus/github-actions-uv/.github/workflows/bump.yml@main
-    with:
-      working-directory: python/semantic-kernel-sampler-py
-      ref_name: automation/uv-bump/semantic-kernel-sampler-py
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: semantic-kernel-*-py
+            working-directory: python/semantic-kernel-sampler-py
+            ref_name: automation/uv-bump/semantic-kernel-sampler-py
 
-  uv-bump_agent-framework:
-    name: uv @ agent-framework-*-py
+          - name: agent-framework-*-py
+            working-directory: python/agent-framework-sampler-py
+            ref_name: automation/uv-bump/agent-framework-sampler-py
+          
+    name: uv @ ${{ matrix.name }}
+    permissions:
+      contents: write
+      pull-requests: write
+      
     uses: percebus/github-actions-uv/.github/workflows/bump.yml@main
     with:
-      working-directory: python/agent-framework-sampler-py
-      ref_name: automation/uv-bump/agent-framework-sampler-py
+      working-directory: ${{ matrix.working-directory }}
+      ref_name: ${{ matrix.ref_name }}
