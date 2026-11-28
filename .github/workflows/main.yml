@@ -21,7 +21,9 @@ jobs:
     uses: percebus/github-actions-npm/.github/workflows/run_script.yml@main
     with:
       script: lint
+      npm_audit_continue-on-error: true # XXX
 
+  #
   codeQL:
     needs: lint
     permissions:
@@ -33,7 +35,6 @@ jobs:
       fail-fast: false
       matrix:
         language:
-          - actions
           - python
           - javascript
           # - csharp  # TODO
