@@ -57,7 +57,7 @@ jobs:
             working-directory: python/agent-framework-sampler-py
             ref_name: automation/uv-bump/agent-framework-sampler-py
           
-    name: uv-bump @ ${{ matrix.name }}
+    name: uvx @ ${{ matrix.name }}
     permissions:
       contents: write
       pull-requests: write
