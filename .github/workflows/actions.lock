@@ -131,7 +131,7 @@ dependencies:
         repo_id: 909389358
     'percebus/github-actions-uv@main':
         ref: 'main'
-        commit: 'sha1-50ff3ed72b012523af79e0326ddc11d87aa38357'
+        commit: 'sha1-975516ba631070ada954198b8f128a20f79db8b6'
         owner_id: 5483088
         repo_id: 953126631
         uses:
