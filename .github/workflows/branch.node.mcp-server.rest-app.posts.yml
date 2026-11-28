@@ -13,7 +13,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
+  npm_test:
+    name: npm
     uses: percebus/github-actions-npm/.github/workflows/run_script.yml@main
     with:
       # script: test  # default
