@@ -1,0 +1,9 @@
+services:
+  mcp-server.examples.quick-start:
+    build:
+      context: ./node/mcp-server.examples.quick-start
+      target: mcp-server
+    command: start
+    stdin_open: true
+    ports:
+      - 4001:3000
