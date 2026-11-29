@@ -4,8 +4,8 @@ on:
   workflow_dispatch: # Allows you to run this workflow manually from the Actions tab
   pull_request:
     paths:
-      - node/rest-app/**
       - .github/workflows/branch.node.rest-app.yml
+      - node/rest-app/**/*
 
 concurrency:
   group: ${{ github.ref }}-${{ github.workflow }}

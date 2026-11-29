@@ -4,9 +4,9 @@ on:
   workflow_dispatch: # Allows you to run this workflow manually from the Actions tab
   pull_request:
     paths:
-      - package*.json
-      - node/**
       - .github/workflows/branch.node.yml
+      - node/**/*
+      - package*.json
 
 concurrency:
   group: ${{ github.ref }}-${{ github.workflow }}
