@@ -2,6 +2,9 @@ name: "[C]ontinuous [I]ntegration @ main"
 
 on:
   workflow_dispatch: # Allows you to run this workflow manually from the Actions tab
+  pull_request:
+    paths:
+      - .github/workflows/main.yml
   push:
     branches:
       - main
@@ -32,6 +35,7 @@ jobs:
       security-events: write
 
     strategy:
+      max-parallel: 6
       fail-fast: false
       matrix:
         language:
@@ -49,6 +53,7 @@ jobs:
     needs: lint
     strategy:
       max-parallel: 6
+      fail-fast: false
       matrix:
         project:
           - mcp-server.examples.quick-start
