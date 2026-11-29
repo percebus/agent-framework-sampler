@@ -9,7 +9,6 @@ workflows:
         - 'percebus/github-actions-npm@main'
     '.github/workflows/branch.dotnet.AgentFrameworkSampler.yml': []
     '.github/workflows/branch.dotnet.SemanticKernelSampler.yml': []
-    '.github/workflows/branch.github.yml': []
     '.github/workflows/branch.java.yml': []
     '.github/workflows/branch.node.mcp-server.examples.quick-start.yml': []
     '.github/workflows/branch.node.mcp-server.rest-app.posts.yml': []
@@ -22,6 +21,7 @@ workflows:
         - 'percebus/github-actions-common@main'
         - 'percebus/github-actions-docker@main'
     '.github/workflows/branch.python.yml': []
+    '.github/workflows/github.yml': []
     '.github/workflows/main.yml':
         - 'percebus/github-actions-common@main'
         - 'percebus/github-actions-docker@main'
@@ -131,7 +131,7 @@ dependencies:
         repo_id: 909389358
     'percebus/github-actions-uv@main':
         ref: 'main'
-        commit: 'sha1-267f5f72a8c17cfdecfe642aef146afe222eb084'
+        commit: 'sha1-975516ba631070ada954198b8f128a20f79db8b6'
         owner_id: 5483088
         repo_id: 953126631
         uses:
