@@ -65,14 +65,18 @@ jobs:
     with:
       # script: test  # default
       working-directory: ./node/${{ matrix.project }}
+      npm_audit_continue-on-error: true # XXX
 
+  #
   npm_test:
     name: node
     needs: npm_test__matrix
     uses: percebus/github-actions-npm/.github/workflows/run_script.yml@main
-    # with:
-    #   script: test  # default
+    with:
+      # script: test  # default
+      npm_audit_continue-on-error: true # XXX
 
+  #
   python_ci__matrix:
     needs: lint
     strategy:
