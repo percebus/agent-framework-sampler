@@ -2,9 +2,6 @@
   "name": "semantic-kernel-sampler",
   "version": "0.1.0",
   "description": "semantic-kernel sampler",
-  "workspaces": [
-    "node/*"
-  ],
   "private": true,
   "scripts": {
     "npm:install:global:all": "npm install --location global yarn bower @go-task/cli",
