@@ -24,20 +24,17 @@ jobs:
             working-directory: .
             ref_name: automation/npm_update/root
 
-          # TODO: root package would need to also be updated somehow...
-          # - name: rest-app
-          #   working-directory: node/rest-app
-          #   ref_name: automation/npm_update/rest-app
+          - name: rest-app
+            working-directory: node/rest-app
+            ref_name: automation/npm_update/rest-app
 
-          # TODO: root package would need to also be updated somehow...
-          # - name: mcp-server.rest-app.posts
-          #   working-directory: node/mcp-server.rest-app.posts
-          #   ref_name: automation/npm_update/mcp-server_rest-app_posts
+          - name: mcp-server.rest-app.posts
+            working-directory: node/mcp-server.rest-app.posts
+            ref_name: automation/npm_update/mcp-server_rest-app_posts
 
     name: npm @ ${{ matrix.name }}
 
     uses: percebus/github-actions-npm/.github/workflows/update.yml@main
-    if: false # FIXME redundant `package-lock` makes it hard
     secrets:
       token: ${{ secrets.GITHUB_TOKEN }}
     with:

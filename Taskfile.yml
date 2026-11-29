@@ -64,6 +64,8 @@ tasks:
   install:
     deps:
       - npm:install
+      - api:install
+      - api-mcp:install
       #
       - semantic-kernel-py:install
       - semantic-kernel-dotnet:install
@@ -100,6 +102,8 @@ tasks:
   format:
     deps:
       - npm:run:format
+      - api:format
+      - api-mcp:format
       #
       - semantic-kernel-py:format
       - semantic-kernel-dotnet:format
@@ -132,6 +136,8 @@ tasks:
   ci:
     deps:
       - ci:npm
+      - api:ci
+      - api-mcp:ci
       #
       - semantic-kernel-py:ci
       - semantic-kernel-dotnet:ci
